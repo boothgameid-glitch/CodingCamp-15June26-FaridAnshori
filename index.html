@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== Greeting / Clock Section ===== -->
+  <header class="section section--greeting" id="greeting-section">
+    <p id="greeting" class="greeting-text"></p>
+    <p id="clock" class="clock-display"></p>
+    <p id="date" class="date-display"></p>
+  </header>
+
+  <main class="dashboard-grid">
+
+    <!-- ===== Focus Timer Section ===== -->
+    <section class="section section--timer" id="timer-section" aria-labelledby="timer-heading">
+      <h2 id="timer-heading">Focus Timer</h2>
+      <div id="timer-display" class="timer-display" aria-live="polite" aria-atomic="true">25:00</div>
+      <div class="timer-controls">
+        <button id="timer-start" type="button">Start</button>
+        <button id="timer-stop" type="button">Stop</button>
+        <button id="timer-reset" type="button">Reset</button>
+      </div>
+    </section>
+
+    <!-- ===== To-Do List Section ===== -->
+    <section class="section section--todo" id="todo-section" aria-labelledby="todo-heading">
+      <h2 id="todo-heading">To-Do List</h2>
+      <form id="todo-form" class="todo-form" novalidate>
+        <label for="todo-input" class="sr-only">New task</label>
+        <input
+          type="text"
+          id="todo-input"
+          class="todo-input"
+          placeholder="Add a new task..."
+          maxlength="200"
+          autocomplete="off"
+          aria-label="New task"
+        />
+        <button type="submit" id="todo-add-btn">Add</button>
+      </form>
+      <p id="todo-validation-msg" class="validation-msg" role="alert" aria-live="polite"></p>
+      <ul id="todo-list" class="todo-list" aria-label="Task list"></ul>
+    </section>
+
+    <!-- ===== Quick Links Section ===== -->
+    <section class="section section--quick-links" id="quick-links-section" aria-labelledby="quick-links-heading">
+      <h2 id="quick-links-heading">Quick Links</h2>
+      <div id="quick-links-grid" class="quick-links-grid" aria-label="Quick links"></div>
+      <form id="add-link-form" class="add-link-form" novalidate>
+        <label for="link-label-input">Label</label>
+        <input
+          type="text"
+          id="link-label-input"
+          class="link-label-input"
+          placeholder="Google"
+          maxlength="100"
+          autocomplete="off"
+        />
+        <p id="link-label-validation-msg" class="validation-msg" role="alert" aria-live="polite"></p>
+
+        <label for="link-url-input">URL</label>
+        <input
+          type="url"
+          id="link-url-input"
+          class="link-url-input"
+          placeholder="https://google.com"
+          maxlength="2048"
+          autocomplete="off"
+        />
+        <p id="link-url-validation-msg" class="validation-msg" role="alert" aria-live="polite"></p>
+        <p id="link-max-validation-msg" class="validation-msg" role="alert" aria-live="polite"></p>
+
+        <button type="submit" id="add-link-btn">Add Link</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ===== Settings Panel (hidden by default) ===== -->
+  <div id="settings-overlay" class="settings-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-heading" hidden>
+    <div class="settings-panel">
+      <h2 id="settings-heading">Settings</h2>
+      <form id="settings-form" novalidate>
+        <div class="settings-field">
+          <label for="settings-name-input">Display Name</label>
+          <input
+            type="text"
+            id="settings-name-input"
+            class="settings-name-input"
+            placeholder="Friend"
+            maxlength="50"
+            autocomplete="off"
+          />
+          <p id="settings-name-validation-msg" class="validation-msg" role="alert" aria-live="polite"></p>
+        </div>
+        <div class="settings-field">
+          <label for="settings-duration-input">Pomodoro Duration (minutes)</label>
+          <input
+            type="number"
+            id="settings-duration-input"
+            class="settings-duration-input"
+            placeholder="25"
+            min="1"
+            max="60"
+          />
+          <p id="settings-duration-validation-msg" class="validation-msg" role="alert" aria-live="polite"></p>
+        </div>
+        <div class="settings-actions">
+          <button type="submit" id="settings-save-btn">Save</button>
+          <button type="button" id="settings-close-btn">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Storage Error Banner (hidden by default) ===== -->
+  <div id="storage-error-banner" class="storage-error-banner" role="alert" aria-live="assertive" hidden>
+    <span id="storage-error-msg"></span>
+    <button type="button" id="storage-error-dismiss" aria-label="Dismiss warning">x</button>
+  </div>
+
+  <!-- ===== Footer Controls ===== -->
+  <footer class="footer-controls">
+    <button type="button" id="theme-toggle-btn" aria-label="Toggle light/dark theme">
+      Toggle Theme
+    </button>
+    <button type="button" id="settings-open-btn" aria-label="Open settings">
+      Settings
+    </button>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
